@@ -1,0 +1,9 @@
+Site Inspection Procedure - Demo Document
+
+The site engineer must inspect rebar spacing before every concrete pour. Rebar spacing on the third floor slab is checked at 150 mm centres, and the cover is verified with spacer blocks.
+
+Concrete curing: slabs must be kept moist and cured for at least seven days after the pour. Curing records are signed by the site engineer each day.
+
+Formwork: shuttering for beams and slabs is inspected for level and leakage before reinforcement is placed. Any gaps are sealed to prevent loss of cement slurry.
+
+Safety: all workers on the slab edge must wear harnesses. A toolbox talk is held every Monday morning at 8:00.
