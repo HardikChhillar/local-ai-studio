@@ -13,6 +13,18 @@ A local-first AI app: chat and agents on your own machine, document search, and 
                             -> tools (calculator, units, BOQ)
                             -> retrieval (chunks, embeddings, vector search)
 
+## Quick start (Python 3.12, plus Ollama for chat)
+    python3.12 -m venv .venv && source .venv/bin/activate
+    pip install -r requirements.txt
+    ollama pull deepseek-r1:1.5b
+    cp .env.example .env
+    uvicorn app.main:app --port 8000          # terminal 1
+    streamlit run app/ui/streamlit_app.py     # terminal 2, then open http://localhost:8501
+
+The BOQ tab works without Ollama. All rates in it are made-up samples.
+
+![Chat tab](docs/screenshots/chat.png)
+
 ## Why this stack
 | Choice | Reason |
 |---|---|
@@ -20,7 +32,12 @@ A local-first AI app: chat and agents on your own machine, document search, and 
 | FastAPI + Streamlit | A testable API with a quick UI on top |
 | Deterministic BOQ tools | Costs must not be guessed by a model |
 
-## Status
-Tests on 29 December 2026: 63 passed, 1 failed (`test_boq_endpoints`), 2 skipped (they need Ollama). Image and video generation are untested; the MiniMax request fields are unverified.
+## Tests and limitations
+`pytest -q`: 66 passed on 29 December 2026 with Ollama running (without it, the 2 Ollama tests are skipped).
+
+- Python 3.11 does not work: the pinned NumPy needs 3.12.
+- Image and video generation are untested; the MiniMax request fields are unverified.
+- Small local models answer some questions wrongly.
+- Use it on your own computer; there is no sign-in.
 
 Full setup: [docs/DETAILS.md](docs/DETAILS.md)

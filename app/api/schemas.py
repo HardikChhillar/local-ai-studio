@@ -54,6 +54,7 @@ class BoqCalculateRequest(BaseModel):
 
 class BoqExportRequest(BaseModel):
     lines: list[dict] = Field(min_length=1, max_length=500)
+    format: Literal["csv", "xlsx"] = "csv"
 
 
 class ImageRequest(BaseModel):

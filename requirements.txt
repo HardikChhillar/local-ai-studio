@@ -1,5 +1,5 @@
 # Tested in a Linux sandbox with Python 3.12.3 (see README "What was and wasn't tested").
-# On your Mac use Python 3.11 or 3.12 (macOS's built-in python3 is usually too old).
+# Use Python 3.12 (numpy 2.5 does not support 3.11).
 langchain==1.4.9
 langchain-core==1.7.7
 langchain-ollama==1.1.0

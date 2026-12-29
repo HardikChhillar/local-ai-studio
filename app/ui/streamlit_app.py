@@ -185,7 +185,8 @@ with tab_boq:
         st.subheader("Quantity and cost")
         good, formulas = call("GET", "/boq/formulas")
         if good:
-            fname = st.selectbox("Formula", list(formulas))
+            names = list(formulas)
+            fname = st.selectbox("Formula", names, index=names.index("volume_box") if "volume_box" in names else 0)  # matches SAMPLE-005 (m3)
             st.caption(f"{formulas[fname]['text']}  ->  {formulas[fname]['unit']}")
             code = st.text_input("Activity code", "SAMPLE-005")
             dims = {p: st.number_input(f"{p} (m)", 0.0, 1e6, 1.0, key=f"d_{p}") for p in formulas[fname]["params"] + formulas[fname].get("optional", [])}
